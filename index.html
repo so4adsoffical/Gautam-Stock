@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Trading Signals</title>
+  <title>GAUTAM STOCK MARKET</title>
   <style>
     * {
       margin: 0;
@@ -27,7 +27,6 @@
     .bg-template {
       position: fixed;
       inset: 0;
-      background-image: url("https://ibb.co/0pvRHKkn");
       background-size: cover;
       background-position: center;
       filter: blur(18px) brightness(0.28);
@@ -74,9 +73,9 @@
       z-index: 10;
       width: 92%;
       max-width: 420px;
-      padding: 36px 28px;
+      padding: 36px 26px;
       border-radius: 22px;
-      background: rgba(10, 15, 28, 0.78);
+      background: rgba(10, 15, 28, 0.80);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(0, 255, 136, 0.35);
       box-shadow: 0 0 40px rgba(0, 255, 136, 0.18), inset 0 0 20px rgba(0, 255, 136, 0.06);
@@ -107,8 +106,8 @@
     /* Logo Container */
     .logo-wrapper {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 114px;
+      height: 114px;
       margin: 0 auto 18px;
       display: flex;
       justify-content: center;
@@ -132,8 +131,8 @@
     }
 
     .logo-inner {
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       border-radius: 50%;
       overflow: hidden;
       background: #0b1120;
@@ -182,58 +181,83 @@
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       margin-bottom: 8px;
       background: linear-gradient(90deg, #ffffff, #00ff88, #00d4ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
     .subtitle {
-      font-size: 14px;
+      font-size: 13.5px;
       color: #b8c5d9;
       margin-bottom: 20px;
       line-height: 1.5;
     }
 
-    /* Live Trading Signals Box */
-    .signals-box {
+    /* Live Active Member Counter Box */
+    .members-box {
+      position: relative;
+      background: rgba(0, 255, 136, 0.07);
+      border: 1px solid rgba(0, 255, 136, 0.35);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 20px;
       display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 22px;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: inset 0 0 16px rgba(0, 255, 136, 0.08);
     }
 
-    .signal-pill {
-      flex: 1;
-      padding: 10px 8px;
-      border-radius: 12px;
-      font-size: 12px;
+    .members-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #94a3b8;
       font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .members-count-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #memberCount {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
       letter-spacing: 0.5px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      animation: signalPulse 1.5s infinite alternate;
+      text-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
     }
 
-    .signal-buy {
+    .added-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: #05080f;
+      background: #00ff88;
+      padding: 3px 9px;
+      border-radius: 50px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.3s ease;
+    }
+
+    .added-badge.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .members-sub {
+      font-size: 12px;
       color: #00ff88;
-      border-color: rgba(0, 255, 136, 0.4);
-      background: rgba(0, 255, 136, 0.08);
-    }
-
-    .signal-sell {
-      color: #ff4d6d;
-      border-color: rgba(255, 77, 109, 0.4);
-      background: rgba(255, 77, 109, 0.08);
-      animation-delay: 0.75s;
-    }
-
-    @keyframes signalPulse {
-      from { transform: translateY(0); box-shadow: none; }
-      to { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+      font-weight: 600;
     }
 
     /* Ticker Tape */
@@ -300,7 +324,7 @@
 <body>
 
   <!-- Background Template -->
-  <div class="bg-template"></div>
+  <div class="bg-template" id="bgTemplate"></div>
   <div class="trading-grid"></div>
   <canvas id="chartCanvas"></canvas>
 
@@ -309,40 +333,78 @@
     <div class="logo-wrapper">
       <div class="logo-ring"></div>
       <div class="logo-inner">
-        <img id="mainLogo" src="https://ibb.co/0pvRHKkn" alt="Logo" />
+        <img id="mainLogo" alt="GAUTAM STOCK MARKET" />
       </div>
     </div>
 
     <div class="live-badge">
-      <span class="dot"></span> LIVE TRADING SIGNALS
+      <span class="dot"></span> LIVE MARKET COMMUNITY
     </div>
 
-    <h1>VIP TRADING HUB</h1>
-    <p class="subtitle">High-Accuracy Buy & Sell Signals • Real-Time Market Analysis & Fast Updates</p>
+    <h1>GAUTAM STOCK MARKET</h1>
+    <p class="subtitle">Real-Time Market Updates • Live Index Analysis & Active Traders Community</p>
 
-    <div class="signals-box">
-      <div class="signal-pill signal-buy">▲ STRONG BUY<br>94% ACCURACY</div>
-      <div class="signal-pill signal-sell">▼ FAST SELL<br>LIVE ALERTS</div>
+    <!-- Active Members Live Counter -->
+    <div class="members-box">
+      <div class="members-label">
+        <span class="dot" style="width:6px;height:6px;"></span> ACTIVE MEMBERS
+      </div>
+      <div class="members-count-row">
+        <span id="memberCount">10,000</span>
+        <span class="added-badge" id="addedBadge">+4</span>
+      </div>
+      <div class="members-sub" id="membersSub">Traders joining right now...</div>
     </div>
 
     <div class="ticker-wrap">
       <div class="ticker">
-        <span class="up">XAUUSD ▲ +1.42%</span>
-        <span class="up">BTCUSD ▲ +3.18%</span>
-        <span class="down">EURUSD ▼ -0.45%</span>
-        <span class="up">NASDAQ ▲ +2.05%</span>
-        <span class="up">XAUUSD ▲ +1.42%</span>
-        <span class="up">BTCUSD ▲ +3.18%</span>
-        <span class="down">EURUSD ▼ -0.45%</span>
-        <span class="up">NASDAQ ▲ +2.05%</span>
+        <span class="up">NIFTY 50 ▲ +1.42%</span>
+        <span class="up">BANKNIFTY ▲ +2.18%</span>
+        <span class="down">SENSEX ▼ -0.35%</span>
+        <span class="up">FINNIFTY ▲ +1.05%</span>
+        <span class="up">NIFTY 50 ▲ +1.42%</span>
+        <span class="up">BANKNIFTY ▲ +2.18%</span>
+        <span class="down">SENSEX ▼ -0.35%</span>
+        <span class="up">FINNIFTY ▲ +1.05%</span>
       </div>
     </div>
 
-    <a href="#" class="cta-btn">JOIN FREE TELEGRAM NOW</a>
+    <a href="https://t.me/+zKpFUfEuOMMwNTNl" class="cta-btn">JOIN TELEGRAM CHANNEL</a>
   </div>
 
-  <!-- Live Fast Candlestick Animation Script -->
+  <!-- Scripts -->
   <script>
+    // 1. LOGO URL (Yahan agar direct link mile jo https://i.ibb.co/... se shuru ho to wo paste karein)
+    const LOGO_URL = "https://ibb.co/0pvRHKkn";
+    document.getElementById('mainLogo').src = LOGO_URL;
+    document.getElementById('bgTemplate').style.backgroundImage = `url("${LOGO_URL}")`;
+
+    // 2. Live Active Member Counter (+1, +3, +4, +5, +7 random increment)
+    let count = 10000;
+    const countEl = document.getElementById('memberCount');
+    const badgeEl = document.getElementById('addedBadge');
+    const subEl = document.getElementById('membersSub');
+    const increments = [1, 3, 4, 5, 7];
+
+    function updateMembers() {
+      const add = increments[Math.floor(Math.random() * increments.length)];
+      count += add;
+      countEl.textContent = count.toLocaleString('en-IN');
+
+      badgeEl.textContent = `+${add}`;
+      badgeEl.classList.add('show');
+      subEl.textContent = `+${add} new members joined just now`;
+
+      setTimeout(() => {
+        badgeEl.classList.remove('show');
+      }, 1500);
+    }
+
+    // First update after 1.5s, then every 2.4s
+    setTimeout(updateMembers, 1500);
+    setInterval(updateMembers, 2400);
+
+    // 3. Fast Live Candlestick Chart Animation
     const canvas = document.getElementById('chartCanvas');
     const ctx = canvas.getContext('2d');
 
@@ -374,7 +436,7 @@
     }
 
     let offset = 0;
-    const speed = 2.8; // Fast trading speed
+    const speed = 2.8;
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -391,7 +453,6 @@
         const isBull = c.close < c.open;
         const color = isBull ? 'rgba(0, 255, 136, 0.35)' : 'rgba(255, 77, 109, 0.35)';
 
-        // Wick
         ctx.strokeStyle = color;
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -399,7 +460,6 @@
         ctx.lineTo(x + candleWidth / 2, c.low);
         ctx.stroke();
 
-        // Body
         ctx.fillStyle = color;
         const bodyY = Math.min(c.open, c.close);
         const bodyH = Math.max(4, Math.abs(c.close - c.open));
